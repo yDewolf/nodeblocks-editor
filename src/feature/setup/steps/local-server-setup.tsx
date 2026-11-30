@@ -20,6 +20,7 @@ export const LocalServerSetup = () => {
         if (!localServerController.isRunning) {
             await localServerController.startServer();
         }
+        await localServerController.checkLocalServerHost();
         const successful = await appSession.tryConnectToServer(localServerController.host, localServerController.port);
         setSuccessfulConnection(successful);
         setTesting(false);
